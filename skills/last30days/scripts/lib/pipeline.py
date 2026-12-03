@@ -1114,7 +1114,7 @@ def _mock_discovery_items(
             items.append({
                 "id": f"discovery-d-{index}",
                 "title": label,
-                "url": f"https://di.gg/ai/{slug}",
+                "url": f"https://digg.com/ai/{slug}",
                 "tldr": label,
                 "date": published,
                 "engagement": {"postCount": 30 - index, "uniqueAuthors": 12 - index},
@@ -4284,14 +4284,14 @@ def run(
             star_map = star_replayed if isinstance(star_replayed, dict) else {}
             github.apply_star_map(ranked_candidates, star_map)
         else:
-            collected_star_map: dict[str, int] = {}
+            collected_snapshots: dict[str, dict[str, Any]] = {}
             github.enrich_candidates_with_stars(
                 ranked_candidates,
                 token=config.get("GITHUB_TOKEN"),
                 already_enriched=_github_enriched_repos,
-                collect_map=collected_star_map,
+                collect_snapshots=collected_snapshots,
             )
-            http.fixture_source_record(star_request, collected_star_map)
+            http.fixture_source_record(star_request, collected_snapshots)
 
     # Reorder here, not in render, so chat numbering, the saved file and
     # --drill N (report.clusters[N - 1]) agree on which cluster is which.
@@ -8323,7 +8323,9 @@ def _retrieve_stream_impl(
         return _mock_stream_results(source, subquery)
     if source == "grounding":
         return grounding.web_search(
-            subquery.search_query, date_range, config, backend=web_backend)
+            subquery.search_query, date_range, config, backend=web_backend,
+            include_news=freshness_mode == "strict_recent",
+        )
     if source == "jobs":
         # The company the topic resolved to, so a person's name searches the
         # board of the company they lead, starting from its official site.
@@ -9174,6 +9176,10 @@ def _retrieve_stream_impl(
         items = juejin.parse_juejin_response(result, query=relevance_topic)
         # Comment enrichment is deferred to _finalize_items_by_source so it
         # lands on the articles that survive relevance pruning.
+        if detail := result.get("partial_error"):
+            if items:
+                return items, _outcome_artifact(schema.PARTIAL, detail)
+            return items, _result_outcome_artifact(source, {"error": detail})
         return items, _result_outcome_artifact(source, result)
     if source == "stocktwits":
         # Pass raw_topic so symbol detection sees the full topic, not the
@@ -9549,7 +9555,7 @@ def _mock_stream_results(source: str, subquery: schema.SubQuery) -> tuple[list[d
             {
                 "id": "mock1abc",
                 "title": f"Digg cluster about {subquery.search_query}",
-                "url": f"https://di.gg/ai/mock1abc-{slug}",
+                "url": f"https://digg.com/ai/mock1abc-{slug}",
                 "tldr": f"Curated cluster summarizing recent {subquery.search_query} discussion across the AI 1000.",
                 "author": "",
                 "date": dates.get_date_range(3)[0],
@@ -9573,7 +9579,7 @@ def _mock_stream_results(source: str, subquery: schema.SubQuery) -> tuple[list[d
             {
                 "id": "mock2def",
                 "title": f"Second Digg cluster on {subquery.search_query}",
-                "url": f"https://di.gg/ai/mock2def-{slug}",
+                "url": f"https://digg.com/ai/mock2def-{slug}",
                 "tldr": f"Another angle on {subquery.search_query}.",
                 "author": "",
                 "date": dates.get_date_range(8)[0],
