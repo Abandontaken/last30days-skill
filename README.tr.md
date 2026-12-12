@@ -1,6 +1,6 @@
 # /last30days
 
-[English](README.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [فارسی](README.fa.md) | Türkçe | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md) | [Bahasa Indonesia](README.id.md)
+[English](README.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | [فارسی](README.fa.md) | Türkçe | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md) | [Bahasa Indonesia](README.id.md) | [한국어](README.ko.md)
 
 <p align="center">
   <img src="media/pr-assets/last30days-ad.gif" width="720" alt="last30days - the #1 agentic social search engine that searches people, not editors" />
@@ -153,6 +153,8 @@ Bu README güncel kaynak ağacını anlatır; kurulu sürümünüz farklı olabi
 | **claude.ai** (web) | [`last30days.skill` indirin](https://github.com/mvanhorn/last30days-skill/releases/latest/download/last30days.skill) ve claude.ai > Customize > Skills > + > Create skill > Upload a skill yoluyla yükleyin | Tekrar indirip yükleyin |
 | **Claude Desktop** | [Platformunuzun `.mcpb` dosyasını indirin](https://github.com/mvanhorn/last30days-skill/releases/latest) ve Settings > Extensions alanına sürükleyin | Yeni paketi indirip sürükleyin |
 | **OpenClaw** | `clawhub install last30days-official` | `clawhub update last30days-official` |
+
+Proje ekibi henüz [**ChatGPT Work**](CONFIGURATION.md#chatgpt-work) için bir kurulum yöntemi doğrulamadı. Bir kullanıcı, v3.31.0 sürümünün değiştirilmiş bir kopyasını yüklerken HTTP 422 (`skill did not pass the safety scan`) hatası aldığını bildirdi. Hatanın nedeni bilinmiyor. Yukarıdaki tablodan bir platform seçin.
 
 ### Claude Code (önerilen)
 

@@ -1,6 +1,6 @@
 # /last30days
 
-[English](README.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | فارسی | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md) | [Bahasa Indonesia](README.id.md)
+[English](README.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Português (Brasil)](README.pt-BR.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [العربية](README.ar.md) | فارسی | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [Русский](README.ru.md) | [Українська](README.uk.md) | [Bahasa Indonesia](README.id.md) | [한국어](README.ko.md)
 
 <p align="center">
   <img src="media/pr-assets/last30days-ad.gif" width="720" alt="last30days - برترین موتور جستجوی اجتماعی ایجنتی که بر اساس مردم جستجو می‌کند، نه ویراستاران" />
@@ -153,6 +153,8 @@ npx skills add mvanhorn/last30days-skill -g
 | **claude.ai** (نسخه وب) | [دانلود `last30days.skill`](https://github.com/mvanhorn/last30days-skill/releases/latest/download/last30days.skill) و آپلود از طریق claude.ai > Customize > Skills > + > Create skill > Upload a skill | دانلود مجدد و آپلود دوباره |
 | **Claude Desktop** | [دانلود فایل `.mcpb` متناسب با پلتفرم شما](https://github.com/mvanhorn/last30days-skill/releases/latest) و کشیدن آن به Settings > Extensions | دانلود مجدد و کشیدن باندل جدید |
 | **OpenClaw** | `clawhub install last30days-official` | `clawhub update last30days-official` |
+
+تیم پروژه هنوز روشی برای نصب در [**ChatGPT Work**](CONFIGURATION.md#chatgpt-work) تأیید نکرده است. یکی از کاربران هنگام بارگذاری نسخه‌ای تغییریافته از v3.31.0 خطای HTTP 422 (`skill did not pass the safety scan`) را گزارش کرد. علت خطا مشخص نیست. یکی از پلتفرم‌های جدول بالا را انتخاب کنید.
 
 ### Claude Code (توصیه‌شده)
 
